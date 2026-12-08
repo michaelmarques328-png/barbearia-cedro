@@ -219,9 +219,15 @@ const aoRolar = () => topo.classList.toggle("rolou", window.scrollY > 30);
 addEventListener("scroll", aoRolar, { passive: true });
 aoRolar();
 
-// Blocos de "fotos" deslizando no topo
+// Blocos de "fotos" deslizando no topo (fotos reais do Unsplash; se falhar, volta o gradiente)
 const nomes = ["Degradê", "Barba", "Clássico", "Navalha"];
-const bloco = (n, i) => `<div class="ph t${(i + 1) % 4}"><svg class="ico"><use href="#i-scissors"/></svg>${n}</div>`;
+const FOTOS_FAIXA = [
+  "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80"
+];
+const bloco = (n, i) => `<div class="ph t${(i + 1) % 4}"><img src="${FOTOS_FAIXA[i % FOTOS_FAIXA.length]}" alt="${n}" loading="lazy" onerror="this.remove()"><svg class="ico"><use href="#i-scissors"/></svg><span>${n}</span></div>`;
 $("#faixa").innerHTML = [...nomes, ...nomes].map(bloco).join("");
 $("#faixa2").innerHTML = [...nomes.slice().reverse(), ...nomes.slice().reverse()].map(bloco).join("");
 
@@ -240,6 +246,18 @@ if (!semMovimento && "IntersectionObserver" in window) {
     el.style.setProperty("--d", `${Math.min(pos, 5) * 90}ms`);
     el.classList.add("rev");
     obs.observe(el);
+  });
+}
+
+// Botão de vídeo: mostra um aviso honesto em vez de não fazer nada
+const playBtn = document.querySelector(".play");
+if (playBtn) {
+  playBtn.addEventListener("click", () => {
+    const aviso = document.getElementById("videoAviso");
+    if (aviso) {
+      aviso.hidden = false;
+      aviso.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   });
 }
 

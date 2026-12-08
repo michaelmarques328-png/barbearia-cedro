@@ -121,11 +121,14 @@ input {
 /* Trabalhos (blocos no lugar das fotos) */
 .carrossel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 0 12px; margin-top: 22px; }
 .slide {
+  position: relative; overflow: hidden;
   flex: 0 0 62%; max-width: 250px; aspect-ratio: 3 / 4; scroll-snap-align: start;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   background: linear-gradient(160deg, #2a241d, #14110e); color: var(--gold);
   border-radius: 22px; font: 500 18px var(--serif);
 }
+.slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide span { position: relative; z-index: 1; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); }
 .slide .ico { width: 34px; height: 34px; }
 
 /* Depoimentos */
@@ -189,10 +192,10 @@ details p { color: var(--mute); margin: 10px 0 0; }
 .top.rolou, .top:has(#menu.open) { background: rgba(18, 17, 16, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--bd); }
 
 /* Entrada do topo */
-.ent > * { animation: entra 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.ent > :nth-child(2) { animation-delay: 0.1s; }
-.ent > :nth-child(3) { animation-delay: 0.2s; }
-.ent > :nth-child(4) { animation-delay: 0.3s; }
+.ent > * { animation: entra 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.ent > :nth-child(2) { animation-delay: 0.05s; }
+.ent > :nth-child(3) { animation-delay: 0.1s; }
+.ent > :nth-child(4) { animation-delay: 0.15s; }
 @keyframes entra { from { opacity: 0; transform: translateY(24px); } }
 
 /* Fotos (blocos) deslizando no topo */
@@ -206,9 +209,12 @@ details p { color: var(--mute); margin: 10px 0 0; }
 .faixa.inv { animation-direction: reverse; animation-duration: 30s; }
 @keyframes sobe { to { transform: translateY(-50%); } }
 .ph {
+  position: relative; overflow: hidden;
   flex: 0 0 auto; height: 170px; border-radius: 20px; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 10px; color: var(--gold); font: 500 16px var(--serif);
 }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph span, .ph .ico { position: relative; z-index: 1; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); }
 .t0 { background: linear-gradient(160deg, #3a2f22, #17130f); }
 .t1 { background: linear-gradient(160deg, #2c2a33, #131216); }
 .t2 { background: linear-gradient(160deg, #33261d, #140f0b); }
@@ -234,7 +240,8 @@ details p { color: var(--mute); margin: 10px 0 0; }
 
 /* Sobre: colagem, selo girando e fundador */
 .colagem { position: relative; height: 230px; margin: 30px 0; }
-.b1, .b2 { position: absolute; border-radius: 22px; display: grid; place-items: center; }
+.b1, .b2 { position: absolute; border-radius: 22px; display: grid; place-items: center; overflow: hidden; }
+.b1 img, .b2 img { width: 100%; height: 100%; object-fit: cover; }
 .b1 { left: 0; top: 0; width: 62%; height: 80%; background: linear-gradient(160deg, #3a2f22, #17130f); }
 .b2 { right: 0; bottom: 0; width: 56%; height: 70%; background: linear-gradient(160deg, #2c2a33, #131216); border: 4px solid var(--bg); }
 .selo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 58px; height: 58px; border-radius: 50%; background: var(--gold); color: #20170a; display: grid; place-items: center; animation: gira 12s linear infinite; }
@@ -247,6 +254,7 @@ details p { color: var(--mute); margin: 10px 0 0; }
 .tela { text-align: center; padding: 60px 20px; border-radius: 24px; border: 0.5px solid var(--bd); background: linear-gradient(160deg, #2a241d, #0f0d0b); }
 .tela .lead { margin: 0 auto 12px; }
 .tela small { color: var(--mute); font-size: 12px; }
+.video-aviso { color: var(--mute); font-size: 14px; margin-top: 14px; }
 .play { position: relative; width: 70px; height: 70px; border-radius: 50%; border: 0; background: var(--gold); cursor: pointer; margin-bottom: 22px; }
 .play::before { content: ""; position: absolute; left: 28px; top: 21px; border-left: 20px solid #20170a; border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
 .play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gold); animation: onda 2s ease-out infinite; }
