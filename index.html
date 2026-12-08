@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Cedro | Agende seu horário</title>
+<meta name="description" content="Projeto fictício de portfólio: site de barbearia com agendamento online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 18M8 15.5L20 6"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top escuro">
+  <a class="brand" href="#inicio"><svg class="ico"><use href="#i-scissors"/></svg>BARBEARIA CEDRO</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#agendar">Agendar</a>
+    <a href="#trabalho">Trabalhos</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#local">Onde fica</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+</header>
+
+<main>
+  <section class="s escuro" id="inicio">
+    <div class="in hero">
+      <div class="ent">
+        <span class="pill">★ Nota 4,9 · +300 avaliações</span>
+        <h1>Corte é técnica.<br>Acabamento é assinatura.</h1>
+        <p class="lead">Barbearia na Cidade Modelo com corte, barba e sobrancelha de alto padrão. Escolha o serviço, o barbeiro e o horário em menos de um minuto.</p>
+        <div class="acoes">
+          <a class="btn" href="#agendar">Agendar horário</a>
+          <a class="btn ghost" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+      <div class="coluna" aria-hidden="true"><div class="faixa" id="faixa"></div><div class="faixa inv" id="faixa2"></div></div>
+    </div>
+  </section>
+
+  <section class="cta mini">
+    <h2>Agende o seu horário</h2>
+    <p>Agendamento online rápido e fácil. Escolha o canal:</p>
+    <div class="acoes">
+      <a class="btn zap" data-wa href="#">Agendar pelo WhatsApp</a>
+      <a class="btn escura" href="#agendar">Agendar online</a>
+    </div>
+  </section>
+
+  <section class="s escuro" id="sobre">
+    <div class="in">
+      <span class="pill">Sobre nós</span>
+      <h2>Ninguém vira número na fila.</h2>
+      <p class="lead">Cada corte leva o tempo que precisa, com técnica, precisão e um acabamento que vira a sua marca.</p>
+      <ul class="itens">
+        <li><svg class="ico"><use href="#i-shield"/></svg><div><strong>Ambiente pensado para você</strong><small>Um espaço para desligar e sair melhor do que entrou.</small></div></li>
+        <li><svg class="ico"><use href="#i-scissors"/></svg><div><strong>Técnica em cada detalhe</strong><small>Tesoura, máquina e navalha, cada uma no seu momento.</small></div></li>
+        <li><svg class="ico"><use href="#i-pin"/></svg><div><strong>No centro, fácil de chegar</strong><small>Estacionamento conveniado a poucos passos.</small></div></li>
+      </ul>
+      <div class="colagem" aria-hidden="true">
+        <div class="b1"><svg class="ico grande"><use href="#i-scissors"/></svg></div>
+        <div class="b2"><svg class="ico grande"><use href="#i-pin"/></svg></div>
+        <div class="selo"><svg class="ico"><use href="#i-scissors"/></svg></div>
+      </div>
+      <a class="btn ghost" href="#depoimentos">Conheça a barbearia</a>
+      <div class="fund"><span class="avatar">CM</span><div><strong>Caio Mendes</strong><small>Fundador · Barbearia Cedro</small></div></div>
+    </div>
+  </section>
+
+  <section class="s claro" id="servicos">
+    <div class="in">
+      <h2>O que fazemos</h2>
+      <p class="lead">Preço transparente, técnica consistente. Sem surpresa na hora de pagar.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="s escuro" id="agendar">
+    <div class="in">
+      <span class="pill">Agendamento online</span>
+      <h2>Agende seu horário</h2>
+      <form id="form" novalidate>
+        <fieldset><legend>1. Serviço</legend><div class="chips" id="services"></div></fieldset>
+        <fieldset><legend>2. Barbeiro</legend><div class="chips" id="barbers"></div></fieldset>
+        <fieldset><legend>3. Dia</legend><div class="days" id="days"></div></fieldset>
+        <fieldset><legend>4. Horário</legend><div class="times" id="times"></div></fieldset>
+        <fieldset>
+          <legend>5. Seus dados</legend>
+          <label for="nome">Nome</label>
+          <input id="nome" autocomplete="name" placeholder="Seu nome">
+          <label for="tel">Telefone com DDD</label>
+          <input id="tel" type="tel" autocomplete="tel" placeholder="(34) 99999-0000">
+        </fieldset>
+        <p class="erro" id="erro" role="alert"></p>
+        <button class="btn" type="submit">Confirmar agendamento</button>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <h3>Horário reservado</h3>
+        <p id="resumo"></p>
+        <a class="btn zap" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </div>
+
+      <div id="minewrap" hidden>
+        <h3>Meus agendamentos</h3>
+        <ul class="mine" id="mine"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s claro" id="trabalho">
+    <div class="in">
+      <h2>Trabalho falando por si</h2>
+      <p class="lead">Cortes e barbas feitos aqui, do clássico ao moderno.</p>
+      <div class="carrossel">
+        <div class="slide"><svg class="ico"><use href="#i-scissors"/></svg>Degradê</div>
+        <div class="slide"><svg class="ico"><use href="#i-scissors"/></svg>Barba na toalha</div>
+        <div class="slide"><svg class="ico"><use href="#i-scissors"/></svg>Corte clássico</div>
+        <div class="slide"><svg class="ico"><use href="#i-scissors"/></svg>Acabamento</div>
+        <div class="slide"><svg class="ico"><use href="#i-scissors"/></svg>Sobrancelha</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s escuro">
+    <div class="in">
+      <span class="pill">Por que a Cedro</span>
+      <h2>O que nos faz diferentes de verdade</h2>
+      <ul class="checks">
+        <li><svg class="ico"><use href="#i-check"/></svg>Barbeiros com técnica e experiência de verdade</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Horário marcado e respeitado, sem fila</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Ambiente tranquilo, pensado para o seu tempo</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Nota 4,9 de clientes fictícios</li>
+      </ul>
+      <a class="btn zap" href="#agendar">Agendar horário</a>
+      <p class="tel"><span>Fale com a gente</span><strong>(34) 99999-0000</strong></p>
+    </div>
+  </section>
+
+  <section class="s escuro">
+    <div class="in">
+      <div class="tela">
+        <button class="play" type="button" aria-label="Reproduzir vídeo de demonstração"></button>
+        <h2>Conheça a Cedro por dentro</h2>
+        <p class="lead">Um passeio pelo nosso espaço no Centro da Cidade Modelo.</p>
+        <small>Vídeo de demonstração</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="s claro" id="depoimentos">
+    <div class="in">
+      <span class="pill">Depoimentos</span>
+      <h2>O que dizem nossos clientes</h2>
+      <p class="lead">Nota 4,9 na avaliação dos clientes. Recados de quem senta na nossa cadeira.</p>
+      <div class="quotes" id="dep">
+        <blockquote><span class="est" aria-label="5 estrelas">★★★★★</span>Saí com o melhor degradê que já fiz. Pontual e sem enrolação.<cite>Bruno S. · Avaliação no Google</cite></blockquote>
+        <blockquote><span class="est" aria-label="5 estrelas">★★★★★</span>Agendei pelo site em um minuto e o horário estava me esperando.<cite>Felipe A. · Avaliação no Google</cite></blockquote>
+        <blockquote><span class="est" aria-label="5 estrelas">★★★★★</span>A barba na toalha quente vale a visita sozinha.<cite>Marcos T. · Avaliação no Google</cite></blockquote>
+        <blockquote><span class="est" aria-label="5 estrelas">★★★★★</span>Equipe profissional e atendimento perfeito. Considero a melhor da cidade.<cite>Leonardo R. · Avaliação no Google</cite></blockquote>
+      </div>
+      <div class="setas"><button class="seta" type="button" data-seta="-1" aria-label="Anterior">←</button><button class="seta" type="button" data-seta="1" aria-label="Próximo">→</button></div>
+      <div class="aval"><a class="btn ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">Ver todas as avaliações no Google</a><span>Avaliado por +300 clientes · ★★★★★ 4,9/5</span></div>
+    </div>
+  </section>
+
+  <section class="s escuro" id="local">
+    <div class="in">
+      <h2>No coração da Cidade Modelo</h2>
+      <p class="lead">Rua Exemplo, 123, Centro, Cidade Modelo, MG. Segunda a sexta, das 9h às 19h. Sábado, das 9h às 18h.</p>
+      <div class="acoes">
+        <a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">Traçar rota no Google Maps</a>
+        <a class="btn ghost" href="#rodape">Ver mais detalhes</a>
+      </div>
+      <a class="mapa" href="https://www.google.com/maps" target="_blank" rel="noopener"><div><svg class="ico grande"><use href="#i-pin"/></svg><br>Rua Exemplo, 123<br>Centro, Cidade Modelo, MG<br><small>Clique para abrir o mapa</small></div></a>
+    </div>
+  </section>
+
+  <section class="s claro" id="duvidas">
+    <div class="in">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Como funciona o agendamento?</summary><p>Você escolhe serviço, barbeiro, dia e horário. Ao confirmar, o horário fica reservado e você pode enviar o resumo pelo WhatsApp.</p></details>
+      <details><summary>Posso cancelar ou trocar o horário?</summary><p>Pode. Em "Meus agendamentos" você cancela e marca outro quando quiser.</p></details>
+      <details><summary>Quais formas de pagamento vocês aceitam?</summary><p>Pix, cartão de débito, crédito e dinheiro.</p></details>
+      <details><summary>Quanto custa o corte?</summary><p>O corte parte de R$ 45. Veja todos os valores na seção de serviços.</p></details>
+      <details><summary>Atendem crianças?</summary><p>Sim, com o mesmo cuidado e o mesmo horário marcado.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Pronto para a próxima visita?</h2>
+    <p>Agendamento online rápido e fácil. Escolha o canal:</p>
+    <div class="acoes">
+      <a class="btn escura" href="#agendar">Agendar online</a>
+      <a class="btn zap" data-wa href="#">Chamar no WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="s escuro">
+    <div class="in">
+      <h2>Trabalhe com a gente</h2>
+      <p class="lead">Procuramos barbeiros que tratam a técnica como ofício. Venha fazer parte do time da Cedro.</p>
+      <a class="btn ghost" data-wa href="#">Quero me candidatar</a>
+    </div>
+  </section>
+</main>
+
+<footer class="s escuro" id="rodape">
+  <div class="in rodape">
+    <div>
+      <h3>Barbearia Cedro</h3>
+      <p>Rua Exemplo, 123, Centro, Cidade Modelo, MG, CEP 00000-000<br>
+      WhatsApp: (34) 99999-0000<br>
+      E-mail: contato@barbeariacedro.exemplo<br>
+      Seg a sex 9h às 19h, sáb 9h às 18h</p>
+    </div>
+    <div>
+      <h3>Links rápidos</h3>
+      <p><a href="#inicio">Home</a><br><a href="#sobre">Sobre</a><br><a href="#servicos">Serviços</a><br><a href="#depoimentos">Depoimentos</a></p>
+    </div>
+    <div>
+      <h3>Serviços</h3>
+      <p>Corte masculino<br>Barba<br>Corte + barba<br>Sobrancelha</p>
+    </div>
+    <div>
+      <h3>Clube Cedro</h3>
+      <div class="bc"><span class="cp"></span><small>Cedro</small><strong>BLACK CARD</strong><small>Membro do clube</small></div>
+      <a class="btn ghost" data-wa href="#">Resgate seu Black Card</a>
+    </div>
+  </div>
+  <p class="fim">Projeto fictício criado para portfólio.</p>
+</footer>
+
+<a class="fixo" data-wa href="#"><svg class="ico"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+
+<script src="script.js"></script>
+</body>
+</html>
